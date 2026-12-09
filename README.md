@@ -9,10 +9,10 @@ Mike's Ancestry trial ends soon. Everything worth keeping (record images and the
 | Chunk | What | State |
 |---|---|---|
 | 1 | Save the evidence (Ancestry record images and index text) | **Done 2026-12-09.** 67 images (65 downloads + 2 screenshots) and the text of all 218 index-only records |
-| 2 | Skeleton: tree + person pages from `tree.tsv` | Not started |
-| 3 | Documents and photos on person pages | Not started |
-| 4 | Stories and search | Not started |
-| 5 | Launch on Vercel with a password gate, plus README | Not started |
+| 2 | Skeleton: tree + person pages from `tree.tsv` | **Done 2026-12-09.** 249 people, a tap-to-climb tree, a page per ancestor |
+| 3 | Documents and photos on person pages | **Done 2026-12-09.** 64 record scans resized for phones (50 MB), 217 indexed records; Frank's 1912 arrival featured on the home page |
+| 4 | Stories and search | **Done 2026-12-09.** Overview plus one story per line; live search over names, places, years and record types |
+| 5 | Launch on Vercel with a password gate, plus README | **Gate built and tested locally.** Deploy waits on Mike's go |
 
 ## What's here
 | Path | What |
@@ -29,13 +29,59 @@ Mike's Ancestry trial ends soon. Everything worth keeping (record images and the
 The research itself (tree data, sources, report) lives in the Mike-Brain vault at `03-projects/family-history/` (`tree.tsv`, `research-log.md`, `report.html`).
 
 ## How to run
-Nothing to run yet. To browse the archive:
+```
+cd ~/Projects/family-site && npm run dev
+```
+Then open http://localhost:3000. Locally there is no password unless you set `SITE_PASSWORD`.
 
+**After the research changes** (`tree.tsv`, `build_report.py` or `report-narrative.html` in the vault), refresh the site data, then check the build:
 ```
-cd ~/Projects/family-site && open archive/ancestry/images
+cd ~/Projects/family-site && python3 -I scripts/build-data.py && npm run build
 ```
+The script prints any Ancestry name it could not match to a tree person; add those to `ALIASES` in `scripts/build-data.py`.
+
+## What the site has
+| Page | What |
+|---|---|
+| `/` | Featured record (Frank's arrival), the tree starting at Mike, the four lines |
+| `/tree/[n]` | Three generations around one person. Tap any card to move up; "Child" moves down |
+| `/person/[n]` | Facts, confidence badge, record scans (tap for full size), indexed records, family links, FamilySearch ID |
+| `/people` | Everyone, grouped by line |
+| `/stories`, `/stories/[line]` | The research write-up split into an overview, one story per line, timeline and open leads |
+| `/search` | Live search. Also finds record types by everyday words ("ship", "army", "citizen") |
+| `/login` | Family password page |
+
+People are numbered the genealogy way (Ahnentafel): Mike is 1, a person's father is 2n, mother 2n+1.
+
+## How sure is each name (badges)
+| Badge | Rule used by `scripts/build-data.py` |
+|---|---|
+| **Proven** | Up to great-great-grandparents (n ≤ 31), anyone in the report's hand-checked core, and the Linden ancestors read from original Luxembourg records (`PROVEN_EXTRA`) |
+| **Likely** | Older generations whose notes cite a record (image, act, baptism, census, exact date) or who have Ancestry records attached |
+| **Lead** | Shared-tree names with nothing cited, or anything marked lead/unproven in the research |
+
+This is a heuristic, not a hand review of all 249 people. To promote someone after checking a record, add their number to `PROVEN_EXTRA`.
+
+## Privacy
+- Mike, his parents and anyone born 1925 or later with no death date count as living: name only, no dates, notes, records or page.
+- Robert's 1970 yearbook image (archive #9) is never copied to the site.
+- With `SITE_PASSWORD` set, every page and image needs the password (`middleware.ts`). The password is not case sensitive, for older relatives on phones. It is remembered for a year.
+- `robots: noindex` on every page.
+- The original full-size scans (97 MB) stay in `archive/`; the site serves resized copies from `public/records/`.
+
+## Deploy (needs Mike's go)
+Free Vercel Hobby plan. Nothing here has been pushed or deployed.
+1. Create a private GitHub repo and push:
+   ```
+   cd ~/Projects/family-site && gh repo create mikeymo101/family-site --private --source . --push
+   ```
+2. Import it at vercel.com/new (or `npx vercel` from the folder).
+3. In Vercel → Settings → Environment Variables add `SITE_PASSWORD` (Production). **Without it the site is public.**
+4. Deploy, open the URL on a phone, enter the password, and check Frank's page.
+
+`archive/` is in the repo (the evidence backup) but is not served by the site.
 
 ## Rules
-- Local only; no remote until chunk 5. Record images and living people's details stay private.
+- Local only; no remote until Mike says go. Record images and living people's details stay private.
 - Living people appear by name only on the site.
 - Free hosting only (Vercel), password gate via Next.js middleware.
