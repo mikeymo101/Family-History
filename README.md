@@ -8,7 +8,7 @@ Mike's Ancestry trial ends soon. Everything worth keeping (record images and the
 ## Status
 | Chunk | What | State |
 |---|---|---|
-| 1 | Save the evidence (Ancestry record images) | In progress: 65 of 67 images saved, 2 index cards being screenshotted |
+| 1 | Save the evidence (Ancestry record images) | All 67 images saved (65 downloads + 2 screenshots); index-only text pending Mike's call |
 | 2 | Skeleton: tree + person pages from `tree.tsv` | Not started |
 | 3 | Documents and photos on person pages | Not started |
 | 4 | Stories and search | Not started |
@@ -22,6 +22,7 @@ Mike's Ancestry trial ends soon. Everything worth keeping (record images and the
 | `archive/ancestry/images.tsv` | All 119 image-backed attachments in the Ancestry tree (person to image) |
 | `archive/ancestry/download-list.tsv` | The 67 unique images Mike approved for download, with status |
 | `archive/ancestry/download-map.tsv` | Raw log from the download run (original filenames) |
+| `archive/ancestry/index-card-text.md` | Transcriptions of the two naturalization index cards |
 
 The research itself (tree data, sources, report) lives in the Mike-Brain vault at `03-projects/family-history/` (`tree.tsv`, `research-log.md`, `report.html`).
 
