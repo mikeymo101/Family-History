@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --ink: #1f1a14;
+  --muted: #6b6257;
+  --line: #e6dfd3;
+  --accent: #7a3b1d;
+  --amedeo: #b4532a;
+  --linden: #2f6b4f;
+  --sinnema: #2b5d8a;
+  --walker: #7a4f8a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17140f;
+    --card: #221e18;
+    --ink: #f1ebe2;
+    --muted: #a89e90;
+    --line: #3a342b;
+    --accent: #e0a179;
+    --amedeo: #e08a5f;
+    --linden: #6fbf98;
+    --sinnema: #78a9d6;
+    --walker: #c39bd3;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--line);
+  --color-accent: var(--accent);
+  --color-amedeo: var(--amedeo);
+  --color-linden: var(--linden);
+  --color-sinnema: var(--sinnema);
+  --color-walker: var(--walker);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Hand-written story HTML from the research report. */
+.story h2 { font-size: 1.35rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
+.story h3 { font-size: 1.15rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+.story p, .story ul, .story ol, .story blockquote { margin: 0.6rem 0; line-height: 1.6; }
+.story ul { list-style: disc; padding-left: 1.3rem; }
+.story ol { list-style: decimal; padding-left: 1.3rem; }
+.story li { margin: 0.35rem 0; }
+.story blockquote { border-left: 3px solid var(--line); padding-left: 0.8rem; color: var(--muted); }
+.story .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; margin: 0.8rem 0; }
+.story .sub { color: var(--muted); }
+.story .badge { display: inline-block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.7rem; font-weight: 600; padding: 0.05rem 0.45rem; border-radius: 999px; margin-right: 0.2rem; vertical-align: 0.1em; }
+.story .b-hard, .story .b-high { background: #d9efe2; color: #1d5a3a; }
+.story .b-med { background: #f6ebcf; color: #6c4f0c; }
+.story .b-soft { background: #ece7f3; color: #4f3e6b; }
+.story .tag { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; border-radius: 6px; padding: 0.1rem 0.45rem; margin-right: 0.3rem; color: #fff; }
+.story .t-amedeo { background: var(--amedeo); }
+.story .t-linden { background: var(--linden); }
+.story .t-sinnema { background: var(--sinnema); }
+.story .t-walker { background: var(--walker); }
+.story .timeline > div { padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
+.story .timeline b { display: inline-block; min-width: 5.5rem; }
