@@ -3,9 +3,9 @@ export const metadata = { title: "Family password" };
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string; error?: string }>;
+  searchParams: Promise<{ next?: string; error?: string; locked?: string }>;
 }) {
-  const { next, error } = await searchParams;
+  const { next, error, locked } = await searchParams;
   return (
     <div className="mx-auto mt-10 max-w-sm">
       <h1 className="text-2xl font-bold">Family only</h1>
@@ -20,6 +20,7 @@ export default async function LoginPage({
           className="w-full rounded-lg border border-rule bg-card px-4 py-3 font-sans text-base outline-none focus:border-accent"
           placeholder="Password"
         />
+        {locked && <p className="font-sans text-sm text-muted">The site is locked until its password is set up.</p>}
         {error && <p className="font-sans text-sm text-red-700 dark:text-red-400">That password didn&apos;t work. Try again.</p>}
         <button className="w-full rounded-lg bg-accent px-4 py-3 font-sans font-semibold text-bg">Open the family site</button>
       </form>

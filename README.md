@@ -76,7 +76,7 @@ Free Vercel Hobby plan. Nothing here has been pushed or deployed.
    cd ~/Projects/family-site && gh repo create mikeymo101/family-site --private --source . --push
    ```
 2. Import it at vercel.com/new (or `npx vercel` from the folder).
-3. In Vercel → Settings → Environment Variables add `SITE_PASSWORD` (Production). **Without it the site is public.**
+3. In Vercel → Settings → Environment Variables add `SITE_PASSWORD` (Production), then redeploy. Until it is set, the deployed site shows a locked page (middleware fails closed when `VERCEL` is set).
 4. Deploy, open the URL on a phone, enter the password, and check Frank's page.
 
 `archive/` is in the repo (the evidence backup) but is not served by the site.

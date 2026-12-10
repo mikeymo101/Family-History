@@ -3,8 +3,11 @@ import { AUTH_COOKIE, tokenFor } from "@/lib/auth";
 
 export async function middleware(req: NextRequest) {
   const password = process.env.SITE_PASSWORD;
-  // No password set means local development; production must set SITE_PASSWORD or the site is open.
-  if (!password) return NextResponse.next();
+  // Fail closed on Vercel: a missing SITE_PASSWORD must never publish the family's records.
+  // Locally (no VERCEL env) it stays open so `npm run dev` needs no setup.
+  if (!password) {
+    return process.env.VERCEL ? NextResponse.redirect(new URL("/login?locked=1", req.url)) : NextResponse.next();
+  }
   if (req.cookies.get(AUTH_COOKIE)?.value === (await tokenFor(password))) return NextResponse.next();
 
   const login = req.nextUrl.clone();
