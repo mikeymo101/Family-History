@@ -12,7 +12,7 @@ Mike's Ancestry trial ends soon. Everything worth keeping (record images and the
 | 2 | Skeleton: tree + person pages from `tree.tsv` | **Done 2026-12-09.** 249 people, a tap-to-climb tree, a page per ancestor |
 | 3 | Documents and photos on person pages | **Done 2026-12-09.** 64 record scans resized for phones (50 MB), 217 indexed records; Frank's 1912 arrival featured on the home page |
 | 4 | Stories and search | **Done 2026-12-09.** Overview plus one story per line; live search over names, places, years and record types |
-| 5 | Launch on Vercel with a password gate, plus README | **Live 2026-12-10**, locked until `SITE_PASSWORD` is set |
+| 5 | Launch on Vercel with a password gate, plus README | **Live 2026-12-10**, open by Mike's choice (no password) |
 
 ## What's here
 | Path | What |
@@ -65,7 +65,7 @@ This is a heuristic, not a hand review of all 249 people. To promote someone aft
 ## Privacy
 - Mike, his parents and anyone born 1925 or later with no death date count as living: name only, no dates, notes, records or page.
 - Robert's 1970 yearbook image (archive #9) is never copied to the site.
-- With `SITE_PASSWORD` set, every page and image needs the password (`middleware.ts`). The password is not case sensitive, for older relatives on phones. It is remembered for a year.
+- **The site is open (Mike, 2026-12-10):** not listed in search engines, so only people with the link find it. Optional gate: with `SITE_PASSWORD` set, every page and image needs the password (`middleware.ts`). The password is not case sensitive, for older relatives on phones. It is remembered for a year.
 - `robots: noindex` on every page.
 - The original full-size scans (97 MB) stay in `archive/`; the site serves resized copies from `public/records/`.
 
@@ -76,7 +76,7 @@ This is a heuristic, not a hand review of all 249 people. To promote someone aft
    cd ~/Projects/family-site && gh repo create mikeymo101/family-site --private --source . --push
    ```
 2. Import it at vercel.com/new (or `npx vercel` from the folder).
-3. In Vercel → Settings → Environment Variables add `SITE_PASSWORD` (Production), then redeploy. Until it is set, the deployed site shows a locked page (middleware fails closed when `VERCEL` is set).
+3. Optional: to add a password later, set `SITE_PASSWORD` in Vercel → Settings → Environment Variables (Production), then redeploy.
 4. Deploy, open the URL on a phone, enter the password, and check Frank's page.
 
 `archive/` is in the repo (the evidence backup) but is not served by the site.

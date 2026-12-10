@@ -3,11 +3,9 @@ import { AUTH_COOKIE, tokenFor } from "@/lib/auth";
 
 export async function middleware(req: NextRequest) {
   const password = process.env.SITE_PASSWORD;
-  // Fail closed on Vercel: a missing SITE_PASSWORD must never publish the family's records.
-  // Locally (no VERCEL env) it stays open so `npm run dev` needs no setup.
-  if (!password) {
-    return process.env.VERCEL ? NextResponse.redirect(new URL("/login?locked=1", req.url)) : NextResponse.next();
-  }
+  // Mike chose an open site (2026-12-10): noindex keeps it out of search, living people are name only.
+  // Setting SITE_PASSWORD in Vercel turns the gate back on with no code change.
+  if (!password) return NextResponse.next();
   if (req.cookies.get(AUTH_COOKIE)?.value === (await tokenFor(password))) return NextResponse.next();
 
   const login = req.nextUrl.clone();
