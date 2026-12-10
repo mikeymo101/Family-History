@@ -12,7 +12,7 @@ Mike's Ancestry trial ends soon. Everything worth keeping (record images and the
 | 2 | Skeleton: tree + person pages from `tree.tsv` | **Done 2026-12-09.** 249 people, a tap-to-climb tree, a page per ancestor |
 | 3 | Documents and photos on person pages | **Done 2026-12-09.** 64 record scans resized for phones (50 MB), 217 indexed records; Frank's 1912 arrival featured on the home page |
 | 4 | Stories and search | **Done 2026-12-09.** Overview plus one story per line; live search over names, places, years and record types |
-| 5 | Launch on Vercel with a password gate, plus README | **Gate built and tested locally.** Deploy waits on Mike's go |
+| 5 | Launch on Vercel with a password gate, plus README | **Live 2026-12-10**, locked until `SITE_PASSWORD` is set |
 
 ## What's here
 | Path | What |
@@ -70,7 +70,7 @@ This is a heuristic, not a hand review of all 249 people. To promote someone aft
 - The original full-size scans (97 MB) stay in `archive/`; the site serves resized copies from `public/records/`.
 
 ## Deploy (needs Mike's go)
-Free Vercel Hobby plan. Nothing here has been pushed or deployed.
+**Live 2026-12-10:** https://family-history-five-lemon.vercel.app (Vercel project `family-history`, repo `mikeymo101/Family-History`). Free Vercel Hobby plan. Pushing to `main` redeploys.
 1. Create a private GitHub repo and push:
    ```
    cd ~/Projects/family-site && gh repo create mikeymo101/family-site --private --source . --push
