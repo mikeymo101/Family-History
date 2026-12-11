@@ -1,6 +1,7 @@
 import peopleJson from "@/data/people.json";
 import linesJson from "@/data/lines.json";
 import storiesJson from "@/data/stories.json";
+import relativesJson from "@/data/relatives.json";
 
 export type Badge = "proven" | "likely" | "lead";
 
@@ -94,3 +95,28 @@ export const BADGE_HELP: Record<Badge, string> = {
   likely: "Backed by indexed records or a cited source, not yet read in the original",
   lead: "From a shared online tree; still to be verified",
 };
+
+export type Relative = {
+  of: number;
+  relation: string;
+  name: string;
+  born: string;
+  died: string;
+  notes: string;
+  living: boolean;
+  ancestryId: string;
+};
+
+export const relatives: Relative[] = relativesJson as Relative[];
+
+/** Mike's own family and ancestors' brothers and sisters, attached to the ancestor they belong to. */
+export function relativesOf(n: number): Relative[] {
+  return relatives.filter((r) => r.of === n);
+}
+
+export function relativeYears(r: Relative): string {
+  if (r.living || (!r.born && !r.died)) return "";
+  if (!r.died) return `b. ${r.born}`;
+  if (!r.born) return `d. ${r.died}`;
+  return `${r.born} – ${r.died}`;
+}

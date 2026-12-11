@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Pedigree } from "@/components/Pedigree";
-import { lines, people, person } from "@/lib/data";
+import { PedigreeChart } from "@/components/PedigreeChart";
+import { lines, people, person, relativesOf } from "@/lib/data";
 
 export default function Home() {
   const ancestors = people.filter((p) => !p.living);
@@ -33,7 +33,14 @@ export default function Home() {
 
       <section>
         <h2 className="mb-2 text-xl font-bold">Family tree</h2>
-        <Pedigree n={1} />
+        <div className="mb-3 flex flex-wrap gap-2 font-sans text-sm">
+          {relativesOf(1).map((r) => (
+            <span key={r.name} className="rounded-full border border-rule bg-card px-3 py-1">
+              <span className="font-semibold">{r.name}</span> <span className="text-muted">({r.relation})</span>
+            </span>
+          ))}
+        </div>
+        <PedigreeChart n={1} focusLabel="Mike" />
       </section>
 
       <section>

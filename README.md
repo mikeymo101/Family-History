@@ -13,6 +13,7 @@ Mike's Ancestry trial ends soon. Everything worth keeping (record images and the
 | 3 | Documents and photos on person pages | **Done 2026-12-09.** 64 record scans resized for phones (50 MB), 217 indexed records; Frank's 1912 arrival featured on the home page |
 | 4 | Stories and search | **Done 2026-12-09.** Overview plus one story per line; live search over names, places, years and record types |
 | 5 | Launch on Vercel with a password gate, plus README | **Live 2026-12-10**, open by Mike's choice (no password) |
+| 6 | Catch up with Ancestry: 5-generation chart, Kristen and the girls, ancestors' brothers and sisters, coverage check | **Done 2026-12-11.** All 222 Ancestry people accounted for |
 
 ## What's here
 | Path | What |
@@ -40,12 +41,16 @@ cd ~/Projects/family-site && python3 -I scripts/build-data.py && npm run build
 ```
 The script prints any Ancestry name it could not match to a tree person; add those to `ALIASES` in `scripts/build-data.py`.
 
+**Keeping up with Ancestry.** `archive/ancestry/tree-people.tsv` is a snapshot of every person on Mike's Ancestry tree (213804347; id, name, birth, death; scraped 2026-12-11 from the "list of all people" page). The build checks each one is on the site: either a tree person (vault `ancestry-ids.txt` maps Ancestry id → Ahnentafel number) or a relative (vault `relatives.tsv`). Anyone missing prints as `NOT ON SITE`. When Ancestry grows, re-scrape the list, then add the new people to `tree.tsv`, `ancestry-ids.txt` or `relatives.tsv`.
+
+`relatives.tsv` (vault) holds people who are not direct ancestors: Mike's own family (living, name only) and ancestors' brothers, sisters and in-laws. Columns: `of|relation|name|born|died|notes|ancestry_id|living`, where `of` is the ancestor's number.
+
 ## What the site has
 | Page | What |
 |---|---|
-| `/` | Featured record (Frank's arrival), the tree starting at Mike, the four lines |
-| `/tree/[n]` | Three generations around one person. Tap any card to move up; "Child" moves down |
-| `/person/[n]` | Facts, confidence badge, record scans (tap for full size), indexed records, family links, FamilySearch ID |
+| `/` | Featured record (Frank's arrival), Kristen, Frankie Mae and Bobbie, a 5-generation chart starting at Mike, the four lines |
+| `/tree/[n]` | Five generations above one person, side by side (scrolls sideways on a phone). "↑ more above" climbs further; "Back down" returns to the child. Unknown parents show as "not yet found" |
+| `/person/[n]` | Facts, confidence badge, record scans (tap for full size), indexed records, family links, brothers and sisters, FamilySearch ID |
 | `/people` | Everyone, grouped by line |
 | `/stories`, `/stories/[line]` | The research write-up split into an overview, one story per line, timeline and open leads |
 | `/search` | Live search. Also finds record types by everyday words ("ship", "army", "citizen") |

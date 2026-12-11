@@ -1,0 +1,122 @@
+[
+ {
+  "of": 1,
+  "relation": "partner",
+  "name": "Kristen Poppell",
+  "born": "",
+  "died": "",
+  "notes": "",
+  "living": true,
+  "ancestryId": "152839724489"
+ },
+ {
+  "of": 1,
+  "relation": "daughter",
+  "name": "Frankie Mae Amedeo",
+  "born": "",
+  "died": "",
+  "notes": "",
+  "living": true,
+  "ancestryId": "152839724508"
+ },
+ {
+  "of": 1,
+  "relation": "daughter",
+  "name": "Bobbie Amedeo",
+  "born": "",
+  "died": "",
+  "notes": "",
+  "living": true,
+  "ancestryId": "152839724512"
+ },
+ {
+  "of": 16,
+  "relation": "brother",
+  "name": "Giovanni Amodeo",
+  "born": "1 Jan 1848",
+  "died": "",
+  "notes": "Born Misilmeri; married Leonarda Corso (b. 19 Sep 1858 Vicari) at Lercara Friddi 28 Oct 1882, act 114; both parents alive in Mezzojuso in Oct 1882 (his marriage file)",
+  "living": false,
+  "ancestryId": "152839753692"
+ },
+ {
+  "of": 16,
+  "relation": "sister-in-law",
+  "name": "Leonarda Corso",
+  "born": "19 Sep 1858",
+  "died": "",
+  "notes": "Born Vicari; wife of Giovanni Amodeo, m. Lercara Friddi 28 Oct 1882",
+  "living": false,
+  "ancestryId": "152839753709"
+ },
+ {
+  "of": 31,
+  "relation": "sister",
+  "name": "Ann Madden",
+  "born": "1859",
+  "died": "27 Sep 1910",
+  "notes": "Born Kilglass, Roscommon; married name Hagan; died Chicago (Cook Co death index names Patrick Madden + Maria Carlos)",
+  "living": false,
+  "ancestryId": "152839741959"
+ },
+ {
+  "of": 31,
+  "relation": "sister",
+  "name": "Mary Jane Madden",
+  "born": "1861",
+  "died": "10 Jun 1933",
+  "notes": "Born Ballyfeeny; married name Finnerty; died Chicago (Cook Co death index)",
+  "living": false,
+  "ancestryId": "152839742002"
+ },
+ {
+  "of": 31,
+  "relation": "sister",
+  "name": "Elizabeth Madden",
+  "born": "25 May 1866",
+  "died": "27 Apr 1946",
+  "notes": "Born Ballyfeeny (civil birth register read 12/8: father Patrick Madden, carpenter; mother Mary Madden alias Carlos); married Martin Page; died Chicago",
+  "living": false,
+  "ancestryId": "152839742019"
+ },
+ {
+  "of": 31,
+  "relation": "sister",
+  "name": "Nora Madden",
+  "born": "1878",
+  "died": "",
+  "notes": "On the Ancestry tree; not yet checked in a record",
+  "living": false,
+  "ancestryId": "152839742032"
+ },
+ {
+  "of": 81,
+  "relation": "brother",
+  "name": "Antonius Linden",
+  "born": "8 Jan 1797",
+  "died": "",
+  "notes": "Born Septfontaines, baptised 9 Jan 1797 (image read)",
+  "living": false,
+  "ancestryId": "152839753739"
+ },
+ {
+  "of": 81,
+  "relation": "brother",
+  "name": "Jean Linden",
+  "born": "16 Mar 1803",
+  "died": "",
+  "notes": "Born Septfontaines (civil birth act, image read); militia conscript 1824",
+  "living": false,
+  "ancestryId": "152839753757"
+ },
+ {
+  "of": 163,
+  "relation": "sister",
+  "name": "Margaretha Nilles",
+  "born": "21 Nov 1764",
+  "died": "",
+  "notes": "Baptised Kehlen 21 Nov 1764 (image read)",
+  "living": false,
+  "ancestryId": "152839753977"
+ }
+]

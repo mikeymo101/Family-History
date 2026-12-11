@@ -4703,8 +4703,8 @@
  {
   "n": 178,
   "name": "Nicolai Mertz",
-  "born": "– 1809",
-  "died": "",
+  "born": "",
+  "died": "1809",
   "notes": "",
   "fsid": "L24W-B63",
   "line": "linden",
@@ -5153,6 +5153,24 @@
      "URL: https://www.wiewaswie.nl/personen-zoeken/zoeken/document/srcid/17829062"
     ],
     "url": "https://www.ancestry.com/discoveryui-content/view/42830350:61287"
+   },
+   {
+    "collection": "Netherlands, Civil Marriage Index, 1795-1949",
+    "kind": "Marriage",
+    "fields": [
+     "Name: Vrouwkjen Sinnema [Vrouwkjen Annes] [Vrouwkjen Eelses]",
+     "Maiden Name: Annes",
+     "Gender: vrouwelijk (Female)",
+     "Marriage Age: 26",
+     "Birth Date: abt 1801",
+     "Marriage Date: 6 jun. 1827 (6 Jun 1827)",
+     "Marriage Place: Menaldumadeel",
+     "Father: Anne Eelses",
+     "Mother: Sytske Straatsma",
+     "Spouse: Sjouke Dijkstra",
+     "URL: https://www.wiewaswie.nl/personen-zoeken/zoeken/document/srcid/7183681"
+    ],
+    "url": "https://www.ancestry.com/discoveryui-content/view/900951820:61286"
    }
   ],
   "images": [],
@@ -5386,8 +5404,8 @@
  {
   "n": 225,
   "name": "Lucretia Cline",
-  "born": "– 1806",
-  "died": "",
+  "born": "",
+  "died": "1806",
   "notes": "Bucks, Pennsylvania",
   "fsid": "LX7V-9G1",
   "line": "walker",
@@ -6539,8 +6557,8 @@
  {
   "n": 392,
   "name": "Sjoerds Andries",
-  "born": "– before 1836",
-  "died": "",
+  "born": "",
+  "died": "before 1836",
   "notes": "",
   "fsid": "GSB9-MS7",
   "line": "sinnema",
@@ -7416,8 +7434,8 @@
  {
   "n": 771,
   "name": "Nyeltie Tietes",
-  "born": "– 1777",
-  "died": "",
+  "born": "",
+  "died": "1777",
   "notes": "Jislum, Friesland",
   "fsid": "MBKJ-L5C",
   "line": "sinnema",

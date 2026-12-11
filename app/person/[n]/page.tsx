@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BadgePill, PersonRow } from "@/components/ui";
-import { BADGE_HELP, child, father, lineOf, mother, people, person, spouse, years } from "@/lib/data";
+import { BADGE_HELP, child, father, lineOf, mother, people, person, relativeYears, relativesOf, spouse, years } from "@/lib/data";
 
 export const dynamicParams = false;
 
@@ -131,6 +131,24 @@ export default async function PersonPage({ params }: { params: Promise<{ n: stri
           )}
         </div>
       </section>
+
+      {relativesOf(p.n).length > 0 && (
+        <section>
+          <h2 className="mb-2 font-sans text-sm font-semibold uppercase tracking-wide text-muted">Brothers, sisters and in-laws</h2>
+          <div className="space-y-2">
+            {relativesOf(p.n).map((r) => (
+              <div key={r.name} className="rounded-lg border border-rule bg-card px-3 py-2">
+                <span className="font-semibold">{r.name}</span>
+                <span className="ml-2 font-sans text-xs text-muted">
+                  {r.relation}
+                  {relativeYears(r) && `, ${relativeYears(r)}`}
+                </span>
+                {r.notes && <p className="mt-1 font-sans text-sm text-muted">{r.notes}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {fsUrl && (
         <p className="font-sans text-xs text-muted">

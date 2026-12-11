@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Pedigree } from "@/components/Pedigree";
+import { PedigreeChart } from "@/components/PedigreeChart";
 import { people, person } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -19,8 +19,8 @@ export default async function TreePage({ params }: { params: Promise<{ n: string
   if (!person(num)) notFound();
   return (
     <>
-      <p className="mb-3 font-sans text-sm text-muted">Tap a name to move up the tree.</p>
-      <Pedigree n={num} />
+      <h1 className="mb-3 text-2xl font-bold">{person(num)?.name}&apos;s ancestors</h1>
+      <PedigreeChart n={num} />
     </>
   );
 }

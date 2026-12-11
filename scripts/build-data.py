@@ -44,6 +44,7 @@ ALIASES = {
     "Walker, Theresa Agnes": 7,
     "Madden, Theresa Agnes": 31,
     "Andries, Sjoerd": 392,
+    "Sinnema, Vrouwkjen": 195,  # same person as Froukje Annes Sinnema (1827 marriage, research-log line 63)
     "Steenhovius Postma, Sara Pieters": 769,
 }
 
@@ -90,7 +91,8 @@ def split_name(raw: str) -> tuple[str, str]:
 
 
 def parse_years(y: str) -> tuple[str, str]:
-    y = y.strip()
+    # tree.tsv writes "death year only" as "– 1806" (en dash), so normalise before splitting.
+    y = y.replace("–", "-").strip()
     if y in ("", "d"):
         return "", ""
     m = re.match(r"^(.*?)-(.*)$", y)
@@ -264,11 +266,50 @@ def main() -> None:
     (OUT / "lines.json").write_text(json.dumps(
         [{"key": k, "title": t, "sub": s, "root": r} for r, k in LINES.items() for t, s in [LINE_TITLES[k]]],
         ensure_ascii=False, indent=1))
+    relatives = load_relatives()
+    (OUT / "relatives.json").write_text(json.dumps(relatives, ensure_ascii=False, indent=1))
     build_stories()
+    check_ancestry_coverage(people, relatives)
     print(f"{len(ordered)} people, {sum(len(p['images']) for p in ordered)} image links, "
           f"{sum(len(p['records']) for p in ordered)} records")
     if unmatched:
         print("UNMATCHED:", "; ".join(sorted(unmatched)))
+
+
+def load_relatives() -> list[dict]:
+    """Mike's own family and ancestors' siblings, from the vault's relatives.tsv (not on the ahnentafel)."""
+    out = []
+    for line in (VAULT / "relatives.tsv").read_text().splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        of, rel, name, born, died, notes, anc, living = (line.split("|") + [""] * 8)[:8]
+        is_living = living.strip() == "yes"
+        out.append({"of": int(of), "relation": rel, "name": name,
+                    "born": "" if is_living else born, "died": "" if is_living else died,
+                    "notes": "" if is_living else notes, "living": is_living, "ancestryId": anc})
+    return out
+
+
+def check_ancestry_coverage(people: dict[int, dict], relatives: list[dict]) -> None:
+    """Every person in Mike's Ancestry tree must be on the site, as an ancestor or a relative."""
+    mapped: dict[str, int] = {}
+    for line in (VAULT / "ancestry-ids.txt").read_text().splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[0].isdigit():
+            mapped[parts[1]] = int(parts[0])
+    rel_ids = {r["ancestryId"] for r in relatives}
+    missing, dangling = [], []
+    for r in csv.DictReader((ARCHIVE / "tree-people.tsv").open(), delimiter="\t"):
+        a = r["ancestry_id"]
+        if a in rel_ids:
+            continue
+        if a not in mapped:
+            missing.append(f"{r['name']} ({a})")
+        elif mapped[a] not in people:
+            dangling.append(f"{r['name']} -> #{mapped[a]}")
+    print(f"Ancestry coverage: {len(mapped) + len(rel_ids)} mapped, {len(missing)} missing, {len(dangling)} dangling")
+    for m in missing + dangling:
+        print("  NOT ON SITE:", m)
 
 
 def build_stories() -> None:
