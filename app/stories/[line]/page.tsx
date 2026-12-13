@@ -26,6 +26,11 @@ export default async function LineStory({ params }: { params: Promise<{ line: st
       <Link href="/stories" className="font-sans text-sm text-accent">
         ← All stories
       </Link>
+      {line === "amedeo" && (
+        <Link href="/story/amedeo" className="my-3 block rounded-lg border border-accent bg-card px-3 py-2 font-sans text-sm hover:bg-bg">
+          These are the research notes. <span className="font-semibold text-accent">Read the Amedeo story instead →</span>
+        </Link>
+      )}
       <div className="story" dangerouslySetInnerHTML={{ __html: html }} />
       <h2 className="mb-2 mt-8 text-lg font-bold">People in this story</h2>
       <div className="grid gap-2 sm:grid-cols-2">

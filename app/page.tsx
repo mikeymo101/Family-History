@@ -31,6 +31,12 @@ export default function Home() {
         </Link>
       )}
 
+      <Link href="/story/amedeo" className="block rounded-xl border-2 border-accent bg-card px-4 py-3 hover:bg-bg">
+        <div className="font-sans text-xs uppercase tracking-wide text-muted">New · read it like a book</div>
+        <div className="text-lg font-bold">The Amedeos: from Misilmeri to Des Plaines</div>
+        <div className="font-sans text-sm text-accent">Eight short chapters, with the records beside the story →</div>
+      </Link>
+
       <section>
         <h2 className="mb-2 text-xl font-bold">Family tree</h2>
         <div className="mb-3 flex flex-wrap gap-2 font-sans text-sm">

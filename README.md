@@ -14,6 +14,7 @@ Mike's Ancestry trial ends soon. Everything worth keeping (record images and the
 | 4 | Stories and search | **Done 2026-12-09.** Overview plus one story per line; live search over names, places, years and record types |
 | 5 | Launch on Vercel with a password gate, plus README | **Live 2026-12-10**, open by Mike's choice (no password) |
 | 6 | Catch up with Ancestry: 5-generation chart, Kristen and the girls, ancestors' brothers and sisters, coverage check | **Done 2026-12-11.** All 222 Ancestry people accounted for |
+| 7 | Story mode, v1: the Amedeo line told as an 8-chapter story, records beside the text (idea from FamilyBound, a family-history book studio) | **Done 2026-12-13.** `/story/amedeo`. Other three lines, print/PDF, interviews and audio are not in v1 |
 
 ## What's here
 | Path | What |
@@ -52,6 +53,7 @@ The script prints any Ancestry name it could not match to a tree person; add tho
 | `/tree/[n]` | Five generations above one person, side by side (scrolls sideways on a phone). "↑ more above" climbs further; "Back down" returns to the child. Unknown parents show as "not yet found" |
 | `/person/[n]` | Facts, confidence badge, record scans (tap for full size), indexed records, family links, brothers and sisters, FamilySearch ID |
 | `/people` | Everyone, grouped by line |
+| `/story/amedeo` | The Amedeo line as a story to read start to finish: journey, 8 chapters, record scans beside the passages they prove, sources per chapter, open questions. Text lives in `content/amedeo-story.ts`; edit it there (bold `**x**`, italic `*x*`). Facts must come from the vault research |
 | `/stories`, `/stories/[line]` | The research write-up split into an overview, one story per line, timeline and open leads |
 | `/search` | Live search. Also finds record types by everyday words ("ship", "army", "citizen") |
 | `/login` | Family password page |
